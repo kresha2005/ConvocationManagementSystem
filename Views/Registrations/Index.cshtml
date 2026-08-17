@@ -1,0 +1,8 @@
+@model IEnumerable<Registration>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Registrations</h2><a class="btn btn-primary" asp-action="Create">New Registration</a></div>
+<table class="table table-striped table-bordered"><thead><tr><th>Graduate</th><th>Event</th><th>Status</th><th>Registered</th><th>Action</th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.Graduate?.FullName</td><td>@x.ConvocationEvent?.Name</td><td><span class="badge bg-secondary">@x.Status</span></td><td>@x.RegisteredOn.ToString("MMM dd, yyyy")</td><td>
+@if(x.Status=="Pending"){<form asp-action="Approve" asp-route-id="@x.Id" method="post" class="d-inline"><button class="btn btn-sm btn-success">Approve</button></form>
+<form asp-action="Reject" asp-route-id="@x.Id" method="post" class="d-inline"><button class="btn btn-sm btn-danger">Reject</button></form>}
+</td></tr>}
+</tbody></table>

@@ -1,0 +1,8 @@
+@model Registration
+<h2>Register Graduate</h2>
+<form asp-action="Create" method="post" class="card card-body">
+ <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+ <label>Graduate</label><select asp-for="GraduateId" class="form-select mb-2"><option value="">Select graduate</option>@foreach(var g in ViewBag.Graduates){<option value="@g.Id">@g.FullName (@g.StudentNumber)</option>}</select>
+ <label>Convocation Event</label><select asp-for="ConvocationEventId" class="form-select mb-3"><option value="">Select event</option>@foreach(var e in ViewBag.Events){<option value="@e.Id">@e.Name - @e.EventDate.ToString("MMM dd, yyyy")</option>}</select>
+ <button class="btn btn-primary">Submit Registration</button>
+</form>

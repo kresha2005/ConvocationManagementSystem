@@ -1,0 +1,5 @@
+@model IEnumerable<ConvocationEvent>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Convocation Events</h2><a class="btn btn-primary" asp-action="Create">Add Event</a></div>
+<table class="table table-striped table-bordered"><thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Description</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.Name</td><td>@x.EventDate.ToString("MMM dd, yyyy h:mm tt")</td><td>@x.Location</td><td>@x.Description</td><td><a asp-action="Edit" asp-route-id="@x.Id">Edit</a> | <a asp-action="Delete" asp-route-id="@x.Id">Delete</a></td></tr>}
+</tbody></table>

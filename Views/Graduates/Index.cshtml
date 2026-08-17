@@ -1,0 +1,6 @@
+@model IEnumerable<Graduate>
+<div class="d-flex justify-content-between align-items-center mb-3"><h2>Graduates</h2><a class="btn btn-primary" asp-action="Create">Add Graduate</a></div>
+<form class="row g-2 mb-3"><div class="col-md-5"><input name="search" value="@ViewBag.Search" class="form-control" placeholder="Search name, student number or program" /></div><div class="col-auto"><button class="btn btn-outline-primary">Search</button></div></form>
+<table class="table table-striped table-bordered"><thead><tr><th>Name</th><th>Student #</th><th>Program</th><th>Email</th><th></th></tr></thead><tbody>
+@foreach(var x in Model){<tr><td>@x.FullName</td><td>@x.StudentNumber</td><td>@x.Program</td><td>@x.Email</td><td><a asp-action="Edit" asp-route-id="@x.Id">Edit</a> | <a asp-action="Delete" asp-route-id="@x.Id">Delete</a></td></tr>}
+</tbody></table>
